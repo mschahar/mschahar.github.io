@@ -64,7 +64,7 @@ A parts compatibility directory for mobile repair shop owners. Look up which pho
 
 - 🌐 Portfolio: [mschahar.github.io](https://mschahar.github.io/)
 - 📱 Apps: [Google Play developer page](https://play.google.com/store/apps/developer?id=Mahendra+S+Choudhary)
-- ✉️ Email: your-email@example.com <!-- replace -->
+- ✉️ Email: duesync@outlook.com
 
 ---
 
