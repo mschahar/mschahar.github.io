@@ -48,6 +48,8 @@ A parts compatibility directory for mobile repair shop owners. Look up which pho
 ![Live](https://img.shields.io/badge/Status-Live%20on%20Google%20Play-3DDC84)
 ![Status](https://img.shields.io/badge/Status-In%20development-orange)
 
+[Google Play](https://play.google.com/store/apps/details?id=com.msc.mobisathi)
+
 **Stack:** Flutter, Material Design
 
 
