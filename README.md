@@ -70,6 +70,6 @@ A parts compatibility directory for mobile repair shop owners. Look up which pho
 
 <div align="center">
 
-Made with ❤️ in India 🇮🇳
+❤️ Proudly Indian 🇮🇳 ❤️
 
 </div>
