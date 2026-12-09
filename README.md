@@ -38,6 +38,7 @@ Private, offline-first credit card bill and payment tracker. Reminders for billi
 Tracks product availability on Croma.com for a chosen PIN code and sends a notification when an out-of-stock item becomes available. Fully local, with no account, no backend and no tracking.
 
 ![Status](https://img.shields.io/badge/Status-In%20development-orange)
+![Status](https://img.shields.io/badge/Status-Private-Gray)
 
 **Stack:** Flutter, Material 3, Dio, Hive, Workmanager, local notifications
 
