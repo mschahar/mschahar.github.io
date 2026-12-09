@@ -44,16 +44,11 @@ Tracks product availability on Croma.com for a chosen PIN code and sends a notif
 ### 🔧 MobiSathi
 A parts compatibility directory for mobile repair shop owners. Look up which phone models share the same tempered glass, display, battery, charging board and other parts.
 
+![Live](https://img.shields.io/badge/Status-Live%20on%20Google%20Play-3DDC84)
 ![Status](https://img.shields.io/badge/Status-In%20development-orange)
 
 **Stack:** Flutter, Material Design
 
-### 🏪 Mahika Enterprise Log Book
-A daily sale and purchase log book for a mobile and electronics shop. Quick entries, udhaar (credit) tracking, offline-first with Firebase cloud backup, and daily summaries.
-
-![Status](https://img.shields.io/badge/Status-In%20use-blue)
-
-**Stack:** Flutter, Hive, Firebase Firestore
 
 ## Tech stack
 
