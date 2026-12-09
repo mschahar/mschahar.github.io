@@ -17,12 +17,12 @@
 
 ## About me
 
-I design and build Android apps that solve everyday problems: managing money, running a small shop, and fixing phones. I care about apps that are fast, clean to use, and respectful of people's data, so most of my work is offline-first.
+I design and build Android apps that solve everyday problems. I care about apps that are fast, clean to use, and respectful of people's data, so most of my work is offline-first.
 
 - 🛠️ Building with **Flutter** and **Dart** in Android Studio
 - 🔒 Privacy first: local storage, no unnecessary accounts
 - 📱 Publishing apps on **Google Play**
-- 📫 Reach me at: **your-email@example.com** <!-- replace with your email -->
+- 📫 Reach me at: **duesync@outlook.com** <!-- replace with your email -->
 
 ## Projects
 
