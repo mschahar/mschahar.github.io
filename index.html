@@ -1,173 +1,373 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bs-theme="light">
 <head>
-	<title>Mahendra S Choudhary - Software Developer</title>
+	<title>Mahendra S Choudhary - Android &amp; Flutter Developer</title>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="description" content="Portfolio of Mahendra Singh Choudhary - Android & Flutter Developer building secure, offline-first mobile tools.">
-	<link rel="icon" type="image/x-icon" href="favicon.svg">
+	<meta name="theme-color" content="#3b4bdb">
+	<link rel="canonical" href="https://mschahar.github.io/">
+	<meta property="og:type" content="website">
+	<meta property="og:title" content="Mahendra S Choudhary - Android & Flutter Developer">
+	<meta property="og:description" content="Private, offline-first Android apps built with Flutter. DueSync, MobiSathi, Inventa and more.">
+	<meta property="og:url" content="https://mschahar.github.io/">
+	<meta name="twitter:card" content="summary">
+	<link rel="icon" type="image/svg+xml" href="favicon.svg">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
 	<link rel="stylesheet" href="css/bootstrap.min.css">
-	<script src="js/bootstrap.min.js"></script>
+	<script>
+		/* theme + "js" flag, set before paint to avoid a flash */
+		(function(){
+			var d=document.documentElement;d.classList.add('js');
+			var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+			if(!t)t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
+			d.setAttribute('data-bs-theme',t);
+		})();
+	</script>
+	<script type="application/ld+json">
+	{"@context":"https://schema.org","@type":"Person","name":"Mahendra Singh Choudhary","url":"https://mschahar.github.io/","jobTitle":"Android & Flutter Developer","sameAs":["https://github.com/mschahar","https://linkedin.com/in/mschahar"]}
+	</script>
+	<script src="js/bootstrap.min.js" defer></script>
 	<style>
-		/* Matches Mikhail's native Bootstrap scaling for vector SVGs */
-		.card-img-top {
-			width: 100%;
-			height: auto;
-			display: block;
-		}
+		:root{--accent:#3b4bdb;--accent2:#0ea5e9;--accent3:#f43f5e}
+		[data-bs-theme=dark]{--accent:#8b95ff}
+		html{scroll-behavior:smooth}
+		body{font-family:Poppins,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+		section[id]{scroll-margin-top:84px}
+		:focus-visible{outline:3px solid var(--accent2);outline-offset:3px}
+		.skip{position:absolute;left:-999px;top:8px;z-index:2000;background:var(--accent);color:#fff;padding:8px 14px;border-radius:8px}
+		.skip:focus{left:8px}
+
+		/* nav */
+		.nav-glass{position:sticky;top:0;z-index:1030;background:var(--bs-body-bg);background:color-mix(in srgb,var(--bs-body-bg) 82%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+		.brand{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;color:var(--bs-body-color)}
+		.brand img{border-radius:8px}
+		.nav-link{font-weight:500}
+		.icon-btn{display:inline-grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:transparent;color:var(--bs-body-color);cursor:pointer}
+		.icon-btn:hover{background:var(--bs-tertiary-bg)}
+		.sun{display:none}[data-bs-theme=dark] .sun{display:block}[data-bs-theme=dark] .moon{display:none}
+
+		/* hero */
+		.hero{position:relative;overflow:hidden;border:1px solid var(--bs-border-color);background:var(--bs-tertiary-bg)}
+		.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;pointer-events:none}
+		.b1{width:320px;height:320px;background:#a5b4fc;top:-90px;right:-60px}
+		.b2{width:260px;height:260px;background:#7dd3fc;bottom:-100px;left:-60px}
+		.b3{width:200px;height:200px;background:#fda4af;top:40%;left:45%;opacity:.3}
+		[data-bs-theme=dark] .blob{opacity:.22}
+		.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:5px 14px;border-radius:999px;background:var(--bs-body-bg);border:1px solid var(--bs-border-color);font-size:.8rem;font-weight:600}
+		.dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.2)}
+		.grad{background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3));-webkit-background-clip:text;background-clip:text;color:transparent}
+		.hero h1{font-weight:800;letter-spacing:-.03em;line-height:1.08}
+		.stat{background:var(--bs-body-bg);border:1px solid var(--bs-border-color);border-radius:1.1rem;padding:14px 18px;height:100%}
+		.stat b{display:block;font-size:1.6rem;line-height:1.1;font-weight:700}
+		.stat span{font-size:.82rem;color:var(--bs-secondary-color)}
+
+		/* sections */
+		.sec-title{font-weight:700;letter-spacing:-.02em}
+		.sec-sub{color:var(--bs-secondary-color);max-width:42rem}
+
+		/* projects */
+		.proj{border-radius:1.5rem!important;transition:transform .2s ease,box-shadow .2s ease}
+		.proj:hover{transform:translateY(-5px);box-shadow:0 22px 40px -20px rgba(15,23,42,.35)}
+		.proj .card-img-top{width:100%;height:auto;display:block}
+		.proj h2{font-size:1.5rem;font-weight:700}
+		.live{font-size:.78rem;font-weight:600;color:var(--bs-secondary-color)}
+		.live i{font-style:normal;color:#f59e0b}
+
+		/* skills + principles */
+		.box{border:1px solid var(--bs-border-color);border-radius:1.25rem;background:var(--bs-tertiary-bg);padding:22px;height:100%}
+		.box h3{font-size:1rem;font-weight:700;margin-bottom:12px}
+		.ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--bs-primary-bg-subtle);color:var(--bs-primary-text-emphasis);margin-bottom:14px}
+
+		/* contact */
+		.cta{border-radius:2rem;background:linear-gradient(135deg,#3b4bdb,#0ea5e9);color:#fff;padding:clamp(28px,5vw,56px);position:relative;overflow:hidden}
+		.cta::after{content:"";position:absolute;right:-60px;top:-80px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.12)}
+		.cta .btn{position:relative;z-index:1}
+
+		/* reveal on scroll (only when JS is on) */
+		.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+		.js .reveal.in{opacity:1;transform:none}
+		@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .reveal{opacity:1;transform:none;transition:none}.proj{transition:none}}
 	</style>
 </head>
 <body>
-	<div class="container">
-		<nav class="navbar navbar-expand-sm border-bottom mb-3 mb-sm-4">
+	<a class="skip" href="#projects">Skip to projects</a>
+
+	<header class="nav-glass border-bottom">
+		<nav class="navbar navbar-expand-sm">
 			<div class="container">
-				<a class="navbar-brand d-sm-none" href="#">
-					<img src="favicon.svg" alt="Logo" width="32" height="32">
-				</a>
-				<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarScroll" aria-controls="navbarScroll" aria-expanded="false" aria-label="Toggle navigation">
-					<span class="navbar-toggler-icon"></span>
-				</button>
-				<div class="collapse navbar-collapse" id="navbarScroll">
-					<ul class="navbar-nav">
-						<li class="nav-item active d-none d-sm-flex">
-							<a class="nav-link fw-semibold" href="#">Home</a>
-						</li>
-						<li class="nav-item d-sm-none">
-							<a class="nav-link" href="https://github.com/mschahar" target="_blank" rel="noreferrer">GitHub</a>
-						</li>
-						<li class="nav-item d-sm-none">
-							<a class="nav-link" href="https://linkedin.com/in/mschahar" target="_blank" rel="noreferrer">LinkedIn</a>
-						</li>
+				<a class="brand" href="#home"><img src="favicon.svg" alt="" width="32" height="32"><span>Mahendra</span></a>
+				<div class="d-flex align-items-center gap-1 order-sm-2">
+					<a href="https://linkedin.com/in/mschahar" class="icon-btn d-none d-sm-grid" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+						<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016a5.54 5.54 0 0 1 .016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z"/></svg>
+					</a>
+					<a href="https://github.com/mschahar" class="icon-btn d-none d-sm-grid" target="_blank" rel="noreferrer" aria-label="GitHub">
+						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+					</a>
+					<button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle dark mode">
+						<svg class="moon" width="20" height="20" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278"/></svg>
+						<svg class="sun" width="20" height="20" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0m0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13m8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5M3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8m10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0m-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0m9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707M4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708"/></svg>
+					</button>
+					<button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+						<span class="navbar-toggler-icon"></span>
+					</button>
+				</div>
+				<div class="collapse navbar-collapse order-sm-1" id="navMenu">
+					<ul class="navbar-nav ms-sm-3">
+						<li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+						<li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+						<li class="nav-item"><a class="nav-link" href="#approach">Approach</a></li>
+						<li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+						<li class="nav-item d-sm-none"><a class="nav-link" href="https://github.com/mschahar" target="_blank" rel="noreferrer">GitHub</a></li>
+						<li class="nav-item d-sm-none"><a class="nav-link" href="https://linkedin.com/in/mschahar" target="_blank" rel="noreferrer">LinkedIn</a></li>
 					</ul>
 				</div>
-				<ul class="nav navbar-nav navbar-right d-none d-sm-flex">
-					<li>
-						<a href="https://linkedin.com/in/mschahar" class="nav-link" target="_blank" rel="noreferrer" aria-label="LinkedIn">
-							<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="currentColor" class="bi bi-linkedin" viewBox="0 0 16 16">
-								<path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016a5.54 5.54 0 0 1 .016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z"/>
-							</svg>
-						</a>
-					</li>
-					<li>
-						<a href="https://github.com/mschahar" class="nav-link" target="_blank" rel="noreferrer" aria-label="GitHub">
-							<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" class="bi bi-github" viewBox="0 0 16 16">
-								<path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
-							</svg>
-						</a>
-					</li>
-				</ul>
 			</div>
 		</nav>
+	</header>
 
-		<div class="p-3 p-sm-4 bg-body-tertiary rounded-4">
-			<h1 class="display-5 fw-bold">Hello world!</h1>
-			<p class="fs-4">My name is <strong>Mahendra Singh Choudhary</strong>. I'm a Software Developer specializing in mobile application development. I build private, offline-first utilities and practical Android apps. This website showcases some of my personal projects.</p>
-			
-			<p class="fs-5">
-				<span class="badge bg-primary-subtle text-primary-emphasis rounded-pill">Flutter</span>
-				<span class="badge bg-primary-subtle text-primary-emphasis rounded-pill">Dart</span>
-				<span class="badge bg-primary-subtle text-primary-emphasis rounded-pill">Android</span>
-				<span class="badge bg-primary-subtle text-primary-emphasis rounded-pill">Kotlin</span>
-				<span class="badge bg-primary-subtle text-primary-emphasis rounded-pill">Python</span>
-				<span class="badge bg-primary-subtle text-primary-emphasis rounded-pill">Git</span>
-				<span class="badge bg-primary-subtle text-primary-emphasis rounded-pill">SQLite</span>
-			</p>
-			
-			<a class="btn btn-primary btn-lg mt-2 icon-link icon-link-hover" href="mailto:duesync@outlook.com" role="button">
-				Contact me
-				<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-right" viewBox="0 0 16 16">
-					<path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z"/>
-				</svg>
-			</a>
-		</div>
+	<main class="container pt-3 pt-sm-4">
 
-		<div class="row align-items-md-stretch mt-3 mt-sm-4">
-			
-			<div class="col-md-6 mb-3 mb-sm-4">
-				<div class="card border overflow-hidden bg-body-tertiary rounded-4 h-100">
-					<img src="img/duesync.svg" class="card-img-top" alt="DueSync preview">
-					<div class="p-3 p-sm-4 d-flex flex-column justify-content-between h-100">
-						<div>
-							<h2>DueSync</h2>
-							<p>A simple, smart, and offline-first credit card bill manager. All financial data stays strictly on your device. Designed to visualize spending trends, track due dates, and eliminate late penalty fees with zero cloud tracking.</p>
-						</div>
-						<div class="mt-3">
-							<span class="badge text-bg-primary rounded-pill">Google Play</span>
-							<span class="badge bg-primary-subtle text-primary-emphasis rounded-pill">Flutter</span>
-							<span class="badge bg-primary-subtle text-primary-emphasis rounded-pill">Dart</span>
-							<span class="badge bg-primary-subtle text-primary-emphasis rounded-pill">Offline-First</span>
-						</div>
-						<a href="https://duesync.github.io" class="stretched-link" target="_blank" rel="noreferrer"></a>
-					</div>
+		<!-- HERO -->
+		<section id="home" class="hero rounded-5 p-4 p-md-5">
+			<div class="blob b1" aria-hidden="true"></div><div class="blob b2" aria-hidden="true"></div><div class="blob b3" aria-hidden="true"></div>
+			<div class="position-relative">
+				<span class="eyebrow"><span class="dot"></span>Android &amp; Flutter Developer</span>
+				<h1 class="display-4 mt-4">Hi, I'm <span class="grad">Mahendra</span>.<br>I build private, offline-first apps.</h1>
+				<p class="fs-5 mt-3 mb-4" style="max-width:42rem">My name is <strong>Mahendra Singh Choudhary</strong>. I'm a Software Developer specializing in mobile application development. I build private, offline-first utilities and practical Android apps. This website showcases some of my personal projects.</p>
+				<p class="mb-4">
+					<span class="badge bg-primary-subtle text-primary-emphasis rounded-pill">Flutter</span>
+					<span class="badge bg-primary-subtle text-primary-emphasis rounded-pill">Dart</span>
+					<span class="badge bg-primary-subtle text-primary-emphasis rounded-pill">Android</span>
+					<span class="badge bg-primary-subtle text-primary-emphasis rounded-pill">Kotlin</span>
+					<span class="badge bg-primary-subtle text-primary-emphasis rounded-pill">Python</span>
+					<span class="badge bg-primary-subtle text-primary-emphasis rounded-pill">Git</span>
+					<span class="badge bg-primary-subtle text-primary-emphasis rounded-pill">SQLite</span>
+				</p>
+				<div class="d-flex flex-wrap gap-2">
+					<a class="btn btn-primary btn-lg rounded-pill px-4" href="#projects">View my apps</a>
+					<a class="btn btn-outline-secondary btn-lg rounded-pill px-4" href="mailto:duesync@outlook.com">Contact me</a>
+				</div>
+				<div class="row g-3 mt-4" style="max-width:36rem">
+					<div class="col-4"><div class="stat"><b>3</b><span>Apps on Google Play</span></div></div>
+					<div class="col-4"><div class="stat"><b><span data-ds-rating>4.5</span> ★</b><span>DueSync rating</span></div></div>
+					<div class="col-4"><div class="stat"><b data-ds-installs>1K+</b><span>DueSync downloads</span></div></div>
 				</div>
 			</div>
+		</section>
 
-			<div class="col-md-6 mb-3 mb-sm-4">
-				<div class="card border overflow-hidden bg-body-tertiary rounded-4 h-100">
-					<img src="img/mobisathi.svg" class="card-img-top" alt="MobiSathi preview">
-					<div class="p-3 p-sm-4 d-flex flex-column justify-content-between h-100">
-						<div>
-							<h2>MobiSathi</h2>
-							<p>A digital reference tool for hardware technicians, service centers, and DIY builders. Quickly discover interchangeable smartphone spare parts across different manufacturers and models without duplicate orders.</p>
+		<!-- PROJECTS -->
+		<section id="projects" class="pt-5">
+			<div class="reveal">
+				<h2 class="sec-title display-6">Projects</h2>
+				<p class="sec-sub">Practical apps that respect your data. Tap a card's buttons to open the app page or its Play Store listing.</p>
+			</div>
+			<div class="row align-items-md-stretch mt-3">
+
+				<div class="col-md-6 mb-3 mb-sm-4 reveal">
+					<div class="card proj border overflow-hidden bg-body-tertiary h-100">
+						<img src="img/duesync.svg" class="card-img-top" alt="DueSync preview" loading="lazy">
+						<div class="p-3 p-sm-4 d-flex flex-column justify-content-between h-100">
+							<div>
+								<div class="d-flex justify-content-between align-items-start gap-2">
+									<h2>DueSync</h2>
+									<span class="live"><i>★</i> <span data-ds-rating>4.5</span> · <span data-ds-installs>1K+</span></span>
+								</div>
+								<p>A simple, smart, and offline-first credit card bill manager. All financial data stays strictly on your device. Designed to visualize spending trends, track due dates, and eliminate late penalty fees with zero cloud tracking.</p>
+							</div>
+							<div>
+								<div class="mt-2">
+									<span class="badge text-bg-primary rounded-pill">Google Play</span>
+									<span class="badge bg-primary-subtle text-primary-emphasis rounded-pill">Flutter</span>
+									<span class="badge bg-primary-subtle text-primary-emphasis rounded-pill">Dart</span>
+									<span class="badge bg-primary-subtle text-primary-emphasis rounded-pill">Offline-First</span>
+								</div>
+								<div class="d-flex flex-wrap gap-2 mt-3">
+									<a href="https://duesync.github.io" class="btn btn-primary btn-sm rounded-pill px-3" target="_blank" rel="noreferrer">Visit website</a>
+									<a href="https://play.google.com/store/apps/details?id=com.msc.duesync" class="btn btn-outline-secondary btn-sm rounded-pill px-3" target="_blank" rel="noreferrer">Google Play</a>
+								</div>
+							</div>
 						</div>
-						<div class="mt-3">
-							<span class="badge text-bg-primary rounded-pill">Google Play</span>
-							<span class="badge bg-primary-subtle text-primary-emphasis rounded-pill">Flutter</span>
-							<span class="badge bg-primary-subtle text-primary-emphasis rounded-pill">Android</span>
-							<span class="badge bg-primary-subtle text-primary-emphasis rounded-pill">Hardware Data</span>
-						</div>
-						<a href="https://play.google.com/store/apps/details?id=com.msc.mobisathi" class="stretched-link" target="_blank" rel="noreferrer"></a>
 					</div>
 				</div>
-			</div>
 
-			<div class="col-md-6 mb-3 mb-sm-4">
-				<div class="card border overflow-hidden bg-body-tertiary rounded-4 h-100">
-					<img src="img/inventa.svg" class="card-img-top" alt="Inventa preview">
-					<div class="p-3 p-sm-4 d-flex flex-column justify-content-between h-100">
-						<div>
-							<h2>Inventa</h2>
-							<p>Smart inventory and stock management utility for small businesses and stores. Replaces manual spreadsheets with fast cataloging, real-time stock counting, and low-inventory alerts.</p>
+				<div class="col-md-6 mb-3 mb-sm-4 reveal">
+					<div class="card proj border overflow-hidden bg-body-tertiary h-100">
+						<img src="img/mobisathi.svg" class="card-img-top" alt="MobiSathi preview" loading="lazy">
+						<div class="p-3 p-sm-4 d-flex flex-column justify-content-between h-100">
+							<div>
+								<h2>MobiSathi</h2>
+								<p>A digital reference tool for hardware technicians, service centers, and DIY builders. Quickly discover interchangeable smartphone spare parts across different manufacturers and models without duplicate orders.</p>
+							</div>
+							<div>
+								<div class="mt-2">
+									<span class="badge text-bg-primary rounded-pill">Google Play</span>
+									<span class="badge bg-primary-subtle text-primary-emphasis rounded-pill">Flutter</span>
+									<span class="badge bg-primary-subtle text-primary-emphasis rounded-pill">Android</span>
+									<span class="badge bg-primary-subtle text-primary-emphasis rounded-pill">Hardware Data</span>
+								</div>
+								<div class="d-flex flex-wrap gap-2 mt-3">
+									<a href="https://play.google.com/store/apps/details?id=com.msc.mobisathi" class="btn btn-primary btn-sm rounded-pill px-3" target="_blank" rel="noreferrer">Get it on Google Play</a>
+								</div>
+							</div>
 						</div>
-						<div class="mt-3">
-							<span class="badge text-bg-primary rounded-pill">Google Play</span>
-							<span class="badge bg-primary-subtle text-primary-emphasis rounded-pill">Flutter</span>
-							<span class="badge bg-primary-subtle text-primary-emphasis rounded-pill">SQLite</span>
-						</div>
-						<a href="https://play.google.com/store/apps/details?id=com.msc.inventa" class="stretched-link" target="_blank" rel="noreferrer"></a>
 					</div>
 				</div>
-			</div>
 
-			<div class="col-md-6 mb-3 mb-sm-4">
-				<div class="card border overflow-hidden bg-body-tertiary rounded-4 h-100">
-					<img src="img/mschahar.svg" class="card-img-top" alt="Open source preview">
-					<div class="p-3 p-sm-4 d-flex flex-column justify-content-between h-100">
-						<div>
-							<h2>Open Source & Tools</h2>
-							<p>Explore source code, active repositories, code snippets, and experimental mobile components on GitHub.</p>
+				<div class="col-md-6 mb-3 mb-sm-4 reveal">
+					<div class="card proj border overflow-hidden bg-body-tertiary h-100">
+						<img src="img/inventa.svg" class="card-img-top" alt="Inventa preview" loading="lazy">
+						<div class="p-3 p-sm-4 d-flex flex-column justify-content-between h-100">
+							<div>
+								<h2>Inventa</h2>
+								<p>Smart inventory and stock management utility for small businesses and stores. Replaces manual spreadsheets with fast cataloging, real-time stock counting, and low-inventory alerts.</p>
+							</div>
+							<div>
+								<div class="mt-2">
+									<span class="badge text-bg-primary rounded-pill">Google Play</span>
+									<span class="badge bg-primary-subtle text-primary-emphasis rounded-pill">Flutter</span>
+									<span class="badge bg-primary-subtle text-primary-emphasis rounded-pill">SQLite</span>
+								</div>
+								<div class="d-flex flex-wrap gap-2 mt-3">
+									<a href="https://play.google.com/store/apps/details?id=com.msc.inventa" class="btn btn-primary btn-sm rounded-pill px-3" target="_blank" rel="noreferrer">Get it on Google Play</a>
+								</div>
+							</div>
 						</div>
-						<div class="mt-3">
-							<span class="badge text-bg-primary rounded-pill">GitHub</span>
-							<span class="badge bg-primary-subtle text-primary-emphasis rounded-pill">Kotlin</span>
-							<span class="badge bg-primary-subtle text-primary-emphasis rounded-pill">Dart</span>
-						</div>
-						<a href="https://github.com/mschahar" class="stretched-link" target="_blank" rel="noreferrer"></a>
 					</div>
 				</div>
-			</div>
 
-		</div>
+				<div class="col-md-6 mb-3 mb-sm-4 reveal">
+					<div class="card proj border overflow-hidden bg-body-tertiary h-100">
+						<img src="img/mschahar.svg" class="card-img-top" alt="Open source preview" loading="lazy">
+						<div class="p-3 p-sm-4 d-flex flex-column justify-content-between h-100">
+							<div>
+								<h2>Open Source &amp; Tools</h2>
+								<p>Explore source code, active repositories, code snippets, and experimental mobile components on GitHub.</p>
+							</div>
+							<div>
+								<div class="mt-2">
+									<span class="badge text-bg-primary rounded-pill">GitHub</span>
+									<span class="badge bg-primary-subtle text-primary-emphasis rounded-pill">Kotlin</span>
+									<span class="badge bg-primary-subtle text-primary-emphasis rounded-pill">Dart</span>
+								</div>
+								<div class="d-flex flex-wrap gap-2 mt-3">
+									<a href="https://github.com/mschahar" class="btn btn-primary btn-sm rounded-pill px-3" target="_blank" rel="noreferrer">View on GitHub</a>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+			</div>
+		</section>
+
+		<!-- SKILLS -->
+		<section id="skills" class="pt-4">
+			<div class="reveal">
+				<h2 class="sec-title display-6">Skills</h2>
+				<p class="sec-sub">The tools I use to design, build and ship mobile apps.</p>
+			</div>
+			<div class="row g-3 mt-1">
+				<div class="col-md-4 reveal"><div class="box">
+					<h3>Mobile</h3>
+					<span class="badge bg-primary-subtle text-primary-emphasis rounded-pill">Flutter</span>
+					<span class="badge bg-primary-subtle text-primary-emphasis rounded-pill">Dart</span>
+					<span class="badge bg-primary-subtle text-primary-emphasis rounded-pill">Android</span>
+					<span class="badge bg-primary-subtle text-primary-emphasis rounded-pill">Kotlin</span>
+				</div></div>
+				<div class="col-md-4 reveal"><div class="box">
+					<h3>Data &amp; storage</h3>
+					<span class="badge bg-primary-subtle text-primary-emphasis rounded-pill">SQLite</span>
+					<span class="badge bg-primary-subtle text-primary-emphasis rounded-pill">Python</span>
+				</div></div>
+				<div class="col-md-4 reveal"><div class="box">
+					<h3>Workflow</h3>
+					<span class="badge bg-primary-subtle text-primary-emphasis rounded-pill">Git</span>
+					<span class="badge bg-primary-subtle text-primary-emphasis rounded-pill">GitHub Pages</span>
+					<span class="badge bg-primary-subtle text-primary-emphasis rounded-pill">Google Play</span>
+				</div></div>
+			</div>
+		</section>
+
+		<!-- APPROACH -->
+		<section id="approach" class="pt-5">
+			<div class="reveal">
+				<h2 class="sec-title display-6">How I build</h2>
+				<p class="sec-sub">Three ideas run through every app I make.</p>
+			</div>
+			<div class="row g-3 mt-1">
+				<div class="col-md-4 reveal"><div class="box">
+					<div class="ico"><svg width="22" height="22" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1a2 2 0 0 1 2 2v4H6V3a2 2 0 0 1 2-2m3 6V3a3 3 0 0 0-6 0v4a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2"/></svg></div>
+					<h3>Private by default</h3>
+					<p class="mb-0 text-secondary">Your data stays on your device. No unnecessary accounts, no tracking.</p>
+				</div></div>
+				<div class="col-md-4 reveal"><div class="box">
+					<div class="ico"><svg width="22" height="22" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.52.359A.5.5 0 0 1 6 0h4a.5.5 0 0 1 .474.658L8.694 6H12.5a.5.5 0 0 1 .395.807l-7 9a.5.5 0 0 1-.873-.454L6.823 9.5H3.5a.5.5 0 0 1-.48-.641z"/></svg></div>
+					<h3>Offline-first</h3>
+					<p class="mb-0 text-secondary">Apps that work instantly, anywhere, with or without a connection.</p>
+				</div></div>
+				<div class="col-md-4 reveal"><div class="box">
+					<div class="ico"><svg width="22" height="22" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5M1 4v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4z"/></svg></div>
+					<h3>Practical &amp; simple</h3>
+					<p class="mb-0 text-secondary">Tools that solve a real everyday problem, with clean and fast interfaces.</p>
+				</div></div>
+			</div>
+		</section>
+
+		<!-- CONTACT -->
+		<section id="contact" class="py-5">
+			<div class="cta reveal">
+				<h2 class="display-6 fw-bold position-relative">Let's build something useful.</h2>
+				<p class="fs-5 position-relative" style="max-width:34rem;opacity:.92">Have an app idea, a project, or just want to say hi? I'd love to hear from you.</p>
+				<div class="d-flex flex-wrap gap-2 mt-4">
+					<a class="btn btn-light btn-lg rounded-pill px-4 fw-semibold" href="mailto:duesync@outlook.com">Email me</a>
+					<a class="btn btn-outline-light btn-lg rounded-pill px-4" href="https://linkedin.com/in/mschahar" target="_blank" rel="noreferrer">LinkedIn</a>
+					<a class="btn btn-outline-light btn-lg rounded-pill px-4" href="https://github.com/mschahar" target="_blank" rel="noreferrer">GitHub</a>
+				</div>
+			</div>
+		</section>
 
 		<footer class="text-center text-secondary border-top pt-3 pb-4">
-			<ul class="list-unstyled">
-				<li class="mb-2">&copy; <span id="year"></span> Mahendra Singh Choudhary. Hosted on GitHub Pages.</li>
+			<ul class="list-unstyled mb-0">
+				<li>&copy; <span id="year"></span> Mahendra Singh Choudhary. Hosted on GitHub Pages.</li>
 			</ul>
 		</footer>
-	</div>
+	</main>
 
 	<script>
 		document.getElementById('year').textContent = new Date().getFullYear();
+
+		/* dark / light toggle */
+		document.getElementById('themeBtn').addEventListener('click', function () {
+			var d = document.documentElement;
+			var t = d.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
+			d.setAttribute('data-bs-theme', t);
+			try { localStorage.setItem('theme', t); } catch (e) {}
+		});
+
+		/* reveal on scroll */
+		(function () {
+			var els = document.querySelectorAll('.reveal');
+			if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+			var io = new IntersectionObserver(function (entries) {
+				entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+			}, { threshold: .12 });
+			els.forEach(function (e) { io.observe(e); });
+		})();
+
+		/* live DueSync stats from your DueSync site's data.json (falls back to the text above) */
+		(function () {
+			function fmt(n) { return n >= 1e6 ? n / 1e6 + 'M+' : n >= 1e3 ? n / 1e3 + 'K+' : n + '+'; }
+			fetch('https://duesync.github.io/data.json', { cache: 'no-cache' })
+				.then(function (r) { if (!r.ok) throw 0; return r.json(); })
+				.then(function (d) {
+					if (d.score) document.querySelectorAll('[data-ds-rating]').forEach(function (e) { e.textContent = Number(d.score).toFixed(1); });
+					if (d.minInstalls) document.querySelectorAll('[data-ds-installs]').forEach(function (e) { e.textContent = fmt(d.minInstalls); });
+				})
+				.catch(function () {});
+		})();
 	</script>
 </body>
 </html>
